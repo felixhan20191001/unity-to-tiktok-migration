@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "project": {
+    "repo_root": null,
+    "unity_root": null,
+    "baseline_commit": null,
+    "current_head": null,
+    "branch": null,
+    "initial_worktree_evidence": null
+  },
+  "scope": {
+    "mode": null,
+    "requested_delivery": null,
+    "preserve_mobile_builds": null,
+    "authorized_external_actions": []
+  },
+  "updated_at": null,
+  "achieved_delivery": null,
+  "current_stage": "S0",
+  "current_task": null,
+  "next_task": null,
+  "next_action": null,
+  "last_checkpoint": {
+    "source_and_config_manifest": null,
+    "resource_manifest": null,
+    "artifact_sha256": null,
+    "unity_version": null,
+    "sdk_version": null,
+    "cli_version": null
+  },
+  "capability_assessments": [],
+  "tasks": [],
+  "checks": [],
+  "blockers": [],
+  "open_decisions": [],
+  "external_actions": {
+    "uploaded": false,
+    "submitted": false,
+    "published": false
+  }
+}

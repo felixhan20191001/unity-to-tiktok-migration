@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity → TikTok 小游戏移植"
+  short_description: "按目标项目动态适配的 Unity 移植流程，支持分阶段实施、验证和中断续接"
+  default_prompt: "使用 $unity-to-tiktok-migration 扫描当前 Unity 项目，动态制定并执行 TikTok 小游戏移植任务，记录进度并支持中断后继续。"
