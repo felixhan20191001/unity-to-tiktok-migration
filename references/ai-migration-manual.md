@@ -368,7 +368,7 @@ open_questions: []
 
 - [ ] 给WebGL/TikTok平台选择明确实现；正确处理Editor与WebGL宏同时存在的组合。
 - [ ] 排除不适用商店/原生代码，保持同一能力的移动实现与WebGL实现互斥；防自动工具重新写入旧宏。
-- [ ] 检查反射、泛型、序列化和裁剪保留；按真实类型维护link.xml等保留配置，不默认保留所有程序集。
+- [ ] 按[托管代码裁剪](migration-guide.md#托管代码裁剪)核对 TikTok WebGL 的默认 `High` 设置和自动生成的保留清单，补查反射、泛型、序列化与 SDK 回调。
 
 **产出**：平台选择映射、目标宏/程序集配置与必要裁剪声明。
 
@@ -1359,7 +1359,7 @@ Unity工程：<已知则填；否则先扫描确认>
 | 资料 | 本次核对要点 | 执行时如何使用 |
 |---|---|---|
 | [Unity接入](https://developers.tiktok.com/docs/en/build-mini-games-with-unity) | Unity 2021/2022；客户端≥43.1.0；Unity上传包≤60MB；部分bulk memory输出分包有兼容提示 | 核对版本组合与Unity场景限制，不能混用普通小游戏4MB/30MB口径 |
-| [Unity优化](https://developers.tiktok.com/docs/en/unity-packaging-optimization) | 图形、资源压缩、裁剪和反射保留等优化方向 | 根据实际报告与机型选择，不固定内存值或一律开高裁剪 |
+| [Unity优化](https://developers.tiktok.com/docs/en/unity-packaging-optimization) | 图形、资源压缩、裁剪和反射保留等优化方向 | 内存按实测确定，代码裁剪按本技能的[构建与回归流程](migration-guide.md#托管代码裁剪)执行 |
 | [静默登录](https://developers.tiktok.com/docs/en/silent-login) | 静默身份为必接；code由后端换平台身份，secret不在客户端 | 对齐本项目身份/会话契约，额外资料权限按需申请 |
 | [IAA](https://developers.tiktok.com/docs/en/in-app-ads) | 激励广告列为必接；广告位需要激活；完成结果发奖，展示后实例需重建 | 重新确认广告规则及所用SDK回调，不把本地冷却当平台保证 |
 | [新版复访奖励](https://developers.tiktok.com/docs/en/mini-games-revisit-rewards) | 平台托管两个场景及配置 | 分别核实设备资格、账号限制与开放范围 |

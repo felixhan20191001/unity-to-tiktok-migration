@@ -20,6 +20,7 @@ description: Use when porting Unity Android/iOS games to TikTok Mini Games, inte
 | 仅一个阶段 | 检查该阶段真实前置，完成其范围并保存续接点 |
 
 - 首次扫描后规划时，读[阶段指南](references/migration-guide.md)；执行时只回看相关阶段。
+- 新项目移植 TikTok 时，默认将 WebGL 托管代码裁剪设为 `High`，构建时自动生成代码保留清单，并用正式包做功能回归。按[托管代码裁剪](references/migration-guide.md#托管代码裁剪)落实 S1 构建和 S6 验收。
 - S5 做屏幕适配、S6 做真机回归时，按[顶部安全区与 TikTok 右上角菜单](references/migration-guide.md#顶部安全区与-tiktok-右上角菜单)逐页核对灵动岛、刘海、挖孔和菜单遮挡，检查顶栏的相对位置及按钮的实际点击区域。
 - 检查到原项目已有商城且本次明确将内购转为 RV 兑换时，读阶段指南中的[商城 RV 改造](references/migration-guide.md#商城-rv-改造按需)；没有商城或内购则跳过，不为迁移新增商城。已有 RV 需要编辑器调试时，另读[Editor 模拟广告](references/migration-guide.md#editor-模拟广告按需)。
 - 需要详细任务、状态模板、阻塞处理或验证/交接示例时，按需查阅[完整 AI 移植操作手册](references/ai-migration-manual.md)。先读其“在技能中使用本手册”，再定位相关章节；不默认全量加载。完整手册仅作参考，操作、路径、参数、38项清单和状态模板须按目标项目动态适配，不能直接照搬或覆盖本项目已有进度。
