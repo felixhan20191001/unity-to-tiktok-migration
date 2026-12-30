@@ -1,6 +1,6 @@
 ---
 name: unity-to-tiktok-migration
-description: Use when porting Unity Android/iOS games to TikTok Mini Games, integrating device-local saves, login or revisit rewards for a TikTok port, or resuming a port. 适用于 Unity 项目移植到 TikTok 小游戏、本机存档、登录与复访发奖防重、正式配置核验及移植续接。普通玩法开发或仅国内抖音接入不自动适用。
+description: Use when porting Unity Android/iOS games to TikTok Mini Games, integrating device-local saves, login or revisit rewards for a TikTok port, or resuming a port. 适用于 Unity 项目移植到 TikTok 小游戏、本机存档、登录与复访发奖防重、Debug 包 GM 命令接入与隔离、正式配置核验及移植续接。普通玩法开发或仅国内抖音接入不自动适用。
 ---
 
 # Unity → TikTok 小游戏移植
@@ -21,6 +21,7 @@ description: Use when porting Unity Android/iOS games to TikTok Mini Games, inte
 
 - 首次扫描后规划时，读[阶段指南](references/migration-guide.md)；执行时只回看相关阶段。
 - 新项目移植 TikTok 时，默认将 WebGL 托管代码裁剪设为 `High`，构建时自动生成代码保留清单，并用正式包做功能回归。按[托管代码裁剪](references/migration-guide.md#托管代码裁剪)落实 S1 构建和 S6 验收。
+- **每个 TikTok 移植项目的 Debug 包必须提供可在手机上操作的 GM 控制台和命令。** 原项目没有就新增，已有就复用并补齐。关卡类游戏至少支持跳关 `l N` 和当前关胜利 `win`。新建或续接移植计划时，按[Debug 包 GM 命令](references/migration-guide.md#debug-包-gm-命令)列出入口、命令、构建隔离和验收任务。仅有桌面参数、日志或正式包排除检查不能算完成。
 - S5 做屏幕适配、S6 做真机回归时，按[顶部安全区与 TikTok 右上角菜单](references/migration-guide.md#顶部安全区与-tiktok-右上角菜单)逐页核对灵动岛、刘海、挖孔和菜单遮挡，检查顶栏的相对位置及按钮的实际点击区域。
 - 检查到原项目已有商城且本次明确将内购转为 RV 兑换时，读阶段指南中的[商城 RV 改造](references/migration-guide.md#商城-rv-改造按需)；没有商城或内购则跳过，不为迁移新增商城。已有 RV 需要编辑器调试时，另读[Editor 模拟广告](references/migration-guide.md#editor-模拟广告按需)。
 - 需要详细任务、状态模板、阻塞处理或验证/交接示例时，按需查阅[完整 AI 移植操作手册](references/ai-migration-manual.md)。先读其“在技能中使用本手册”，再定位相关章节；不默认全量加载。完整手册仅作参考，操作、路径、参数、38项清单和状态模板须按目标项目动态适配，不能直接照搬或覆盖本项目已有进度。
@@ -56,8 +57,8 @@ description: Use when porting Unity Android/iOS games to TikTok Mini Games, inte
 | S2 | 资源格式/URL、异步就绪、界面归属、可操作首屏及构建 |
 | S3 | 账号、存档、生命周期、事件与配置回退 |
 | S4 | 范围内广告、新版侧边栏与桌面复访奖励、支付及实际到账 |
-| S5 | 屏幕/输入、音频/语言、可见入口、正式配置与性能 |
-| S6 | 核心玩法、双端容器及后端/平台验证，审计差异和剩余项 |
+| S5 | 屏幕/输入、音频/语言、可见入口、Debug 包 GM 命令、正式配置与性能 |
+| S6 | 核心玩法、Debug 命令与非 Debug 包隔离、双端容器及后端/平台验证，审计差异和剩余项 |
 | S7 | 最终可追溯包、说明与交接；按已有授权执行外部动作 |
 
 ### S1 SDK 初始化与 S3/S6 登录验收（每个移植项目必做）
@@ -123,7 +124,7 @@ S0 按实际表头逐列列出用途和消费位置；S3 将每个业务字段�
 **打正式包、制作发布包或准备上线时，必读[前端、后端与 TikTok 平台三方配置核验](references/release-readiness.md)。** 先按本次开放目标逐项检查登录、复访领取和查单。运行配置与正式校验基线可能同时关错，即使 production、登录和预检都通过，业务仍可能不通。解包核对实际 Player，并核对生产实例和平台两项任务的生效状态。必要配置不符或缺少证据时，列明阻断项和本地包用途，不标为可上线。
 
 - **构建入口与环境。** 从终端、Editor 或 CI 的实际入口追到 Player 加载的配置。确认 release 使用非 Development Player，并在独立构建副本或现有 profile 中应用目标游戏的生产配置。核对后端完整 HTTPS 地址、应用身份、Client Key 和广告位的权威来源；单凭字段非空无法确认归属。配置不符时指出具体字段，日志中隐去凭据。保留开发包原有行为。
-- **GM 与运行日志。** 正式包默认排除 GM 命令注册及触摸、快捷键、FPS 按钮和场景 Console 等入口。按目标游戏的实现检查编译条件和导出场景。关闭开发面板、协议明文追踪、凭据打印及应用调试日志，覆盖 Unity、JS 桥接和启动模板。保留构建诊断、业务埋点、SDK 错误回调与重试；避免全局覆盖宿主 console。
+- **GM 与运行日志。** 只有 Debug 包允许包含 GM。正式包必须排除 GM 命令实现、注册、键盘适配和全部入口。按目标游戏的实现检查编译条件和导出场景。关闭开发面板、协议明文追踪、凭据打印及应用调试日志，覆盖 Unity、JS 桥接和启动模板。保留构建诊断、业务埋点、SDK 错误回调与重试，避免全局覆盖宿主 console。
 - **正式日志复核。** 从实际 Player、导出 JS 和随包 SDK 检查日志级别及输出去向，关闭项目可控的常规 Debug、Info 和 Log 输出，记录宿主管理的输出和未验项。
 - **本地验收包与发布。** 遇到汇总报错，逐项对照实际配置并检查后续门禁。若已有隐私条款或真机验收门禁，先核对其责任与授权。需要用正式配置包做验收时，可为本地导出设置单独入口；上传或提审前仍须落实原验收要求。记录环境切换对登录、存档命名空间和广告奖励的实际影响。
 - **验证最终产物。** 跑真实 release 命令和分包检查，从导出的 Player、资源和启动脚本核对生效配置，必要时解压检查测试地址、GM 注册和日志初始化。记录包标识、阻断错误及性能警告。用同一包在目标宿主验证正式登录、存档读写、广告成功与失败回调、GM 入口和日志；本地出包通过与真机验收分别记录。
