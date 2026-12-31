@@ -65,6 +65,7 @@ description: Use when porting Unity Android/iOS games to TikTok Mini Games, inte
 
 - **配置应用身份。** 从目标游戏在 TikTok 开发者后台的同一应用记录核对数字 AppID 和 Client Key，在配置中分开保存，均按字符串处理。已有安卓真机预览在 `TT.InitSDK` 成功后，通过 `env.GameAppId` 返回了该应用的 Client Key。迁移时必须检查回调到平台会话就绪的代码，修正仅按字段名假定返回数字 AppID 的判断。
 - **测试包与正式包共用同一校验逻辑。** 先确认 SDK 成功回调且处于 TikTok 容器，再将返回的非空标识与当前包所属应用的 AppID、Client Key 分别做精确匹配。命中任一项才允许会话进入 `Ready`。空值、其他应用的标识、SDK 失败或超时均应阻止登录。用同一组正反例验证两种构建。保留数字 AppID 供原有用途使用。
+- **共享后端凭据。** 接入 TikTok 共享 Server 时，按[服务端应用凭据](references/migration-guide.md#服务端应用凭据)在私有后端的 `config/configs/base.yaml` 按游戏配置专用 `client_key` 和 `client_secret`。开发、正式环境共用这一来源，分别核验。
 - **后台认证。** SDK 就绪后用可信且归属明确的 session 续登，缺失、失效或身份不明时取新 code 换票。按项目契约管理会话，不能用上次账号提示代替本次认证。合并同一次前台通知，身份可能变化时重新认证并丢弃旧回调。
 - **真机验收。** 测试包在 vConsole 的 Warn 级别记录 SDK 返回码、容器状态、匹配结果（AppID／Client Key／未匹配）、会话状态及原因、登录能力和登录回调状态，隐去登录凭据。按目标 Android、iOS 宿主分别确认从 `Ready` 到发起登录、收到回调的顺序；接入后端的项目再单独核对登录接口的 HTTP 状态与业务结果。
 - **验收记录。** 分别记录测试包和正式包的构建版本、宿主平台、SDK 版本和登录结果。两种包使用相同的身份匹配规则，各自保留真机验证证据。正式包沿用发布日志策略，缺少实测结果时标为待真机验证。

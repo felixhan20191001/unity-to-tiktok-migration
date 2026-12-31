@@ -13,7 +13,7 @@
 | 客户端环境及身份 | 非 Development，production，正式 HTTPS 服务地址含完整路径前缀，AppID、Client Key、项目名、协议和广告位匹配目标应用 | 沿真实 CLI、CI 或 Editor 入口追踪运行配置、release profile、校验基线、生成器、宏、JS 和远程覆盖的优先顺序 |
 | 客户端业务能力 | 登录 loginEnabled、领奖 revisitClaimEnabled、查单 revisitLookupEnabled 生效 | 查实际消费位置、缺字段回退和构建覆盖。已有开关应为 true，无对应字段时查实际入口与请求 |
 | 客户端调试项 | 正式包排除 GM、模拟发奖、测试入口和调试输出，保留必要错误处理 | 按[Debug 包 GM 命令](migration-guide.md#debug-包-gm-命令)核对正式 Player、场景和启动脚本无 GM 命令、注册和输入入口，另查 SDK 与日志策略 |
-| 生产后端 | 目标游戏准入 admit、侧栏 sidebar、桌面 desktop 均开放，CLAIM 与 LOOKUP 分别可用 | 核对线上运行版本、编译内嵌配置、环境变量、远程覆盖、实例实际读值、灰度与白名单范围。核对凭据归属，不展示凭据 |
+| 生产后端 | 目标游戏准入 admit、侧栏 sidebar、桌面 desktop 均开放，CLAIM 与 LOOKUP 分别可用 | 按[服务端应用凭据](migration-guide.md#服务端应用凭据)核对目标应用、内嵌基础配置及环境合并结果，再核对部署提交、实例实际读值、灰度和白名单范围。只记录匹配结果 |
 | 持久化与经济规则 | 目标库、集合、索引及事务条件就绪，奖励资产、数量和限额与业务确认值一致 | 查部署回执、只读就绪检查、实际索引和脱敏业务回执。源码合并或单一健康状态不足以证明配置生效 |
 | TikTok 平台 | 正确应用，支持的基础库和 SDK。全量开放的两项任务均为 ENABLED | 逐场景 GET 回读 reward_configs，核对场景、名称、金额、图标、状态、配置版本和时间。PREVIEW 仅测试账号可见，DISABLED 关闭 |
 
